@@ -46,8 +46,14 @@ jobs:
       matrix:
         include:
           - variant: claude-code
+            version: "2.1.335"
+            tag: "2.1.335"
           - variant: codex
+            version: "0.173.0"
+            tag: "0.173.0"
           - variant: opencode
+            version: "1.19.6"
+            tag: "1.19.6"
           # default release first — pinned by its explicit version tag
           - variant: python
             version: "3.12"
