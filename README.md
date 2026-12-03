@@ -17,9 +17,10 @@ one AI coding CLI; credentials are never baked in — attach providers
 | `ob-codex` | + Node 22, Codex CLI (`codex`) |
 | `ob-opencode` | + opencode standalone binary |
 Language images build one image per supported release, tagged by
-version, plus `latest` = the highlighted default:
+version. There are no mutable `latest` tags — the default release is
+just its explicit version:
 
-| image | releases (`tag`) |
+| image | releases (`tag`) — default first, pinned |
 |---|---|
 | `ob-python` | 3.12 (default), 3.13 |
 | `ob-node` | 22 LTS (default), 24 |

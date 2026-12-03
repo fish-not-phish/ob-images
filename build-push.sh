@@ -10,7 +10,8 @@
 #   ./build-push.sh 10.0.10.152:5000         # -> LAN dev registry
 #
 # Language runtimes build one image per supported release, tagged by
-# version (ob-python:3.12) plus a `latest` alias for the default.
+# version (ob-python:3.12). The default release is explicit in the matrix;
+# no mutable latest tags are published.
 set -euo pipefail
 
 REGISTRY=${1:-${OPENBOTTLE_IMAGES_REGISTRY:-ghcr.io/fish-not-phish}}
@@ -46,14 +47,13 @@ for name in claude-code codex opencode; do
     build_push "$name" "$TAG" --build-arg "BASE_IMAGE=$BASE_REF"
 done
 
-# Language runtimes: every supported release + latest=default.
+# Language runtimes: one image per supported release, explicitly versioned.
 for line in "${RELEASES[@]}"; do
     IFS='|' read -r name default rest <<<"$line"
     IFS=' ' read -ra versions <<<"$rest"
     for v in "$default" "${versions[@]}"; do
         build_push "$name" "$v" --build-arg "BASE_IMAGE=$BASE_REF" --build-arg "VERSION=$v"
     done
-    build_push "$name" latest --build-arg "BASE_IMAGE=$BASE_REF" --build-arg "VERSION=$default"
 done
 
 echo "done."

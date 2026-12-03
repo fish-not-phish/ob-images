@@ -48,6 +48,7 @@ jobs:
           - variant: claude-code
           - variant: codex
           - variant: opencode
+          # default release first — pinned by its explicit version tag
           - variant: python
             version: "3.12"
             tag: "3.12"
