@@ -3,7 +3,10 @@
 # opencode reads provider credentials (OpenAI, Anthropic, OpenRouter, ...)
 # from the environment at runtime — attach providers to the sandbox and the
 # matching models light up; no credentials are baked into the image.
-FROM 10.0.10.152:5000/ob-terminal:24.04
+# Base override lets CI build against the published ghcr image;
+# the default keeps local builds on the LAN registry.
+ARG BASE_IMAGE=10.0.10.152:5000/ob-terminal:24.04
+FROM ${BASE_IMAGE}
 
 ENV DEBIAN_FRONTEND=noninteractive
 

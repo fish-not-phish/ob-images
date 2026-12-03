@@ -13,7 +13,7 @@ TAG=${OPENBOTTLE_IMAGES_TAG:-24.04}
 HERE=$(cd "$(dirname "$0")" && pwd)
 
 # Variants in build order: terminal first, derived images FROM it.
-VARIANTS=(terminal claude-code codex opencode)
+VARIANTS=(terminal claude-code codex opencode python node dotnet)
 
 for name in "${VARIANTS[@]}"; do
     ref="$REGISTRY/ob-$name:$TAG"

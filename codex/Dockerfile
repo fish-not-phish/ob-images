@@ -2,7 +2,10 @@
 #
 # The CLI reads OPENAI_API_KEY from the environment — attach an openai
 # provider to the sandbox and `codex` works; no credentials are baked in.
-FROM 10.0.10.152:5000/ob-terminal:24.04
+# Base override lets CI build against the published ghcr image;
+# the default keeps local builds on the LAN registry.
+ARG BASE_IMAGE=10.0.10.152:5000/ob-terminal:24.04
+FROM ${BASE_IMAGE}
 
 ENV DEBIAN_FRONTEND=noninteractive
 

@@ -3,7 +3,10 @@
 # The CLI reads ANTHROPIC_API_KEY / base-URL config from the environment —
 # attach an anthropic provider to the sandbox (or set env vars) and
 # `claude` works; no credentials are baked into the image.
-FROM 10.0.10.152:5000/ob-terminal:24.04
+# Base override lets CI build against the published ghcr image;
+# the default keeps local builds on the LAN registry.
+ARG BASE_IMAGE=10.0.10.152:5000/ob-terminal:24.04
+FROM ${BASE_IMAGE}
 
 ENV DEBIAN_FRONTEND=noninteractive
 
