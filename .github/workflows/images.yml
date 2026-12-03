@@ -52,8 +52,8 @@ jobs:
             version: "0.173.0"
             tag: "0.173.0"
           - variant: opencode
-            version: "1.19.6"
-            tag: "1.19.6"
+            version: "2.4.4"
+            tag: "2.4.4"
           # default release first — pinned by its explicit version tag
           - variant: python
             version: "3.12"
