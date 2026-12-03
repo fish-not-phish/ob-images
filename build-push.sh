@@ -3,12 +3,14 @@
 #
 #   ./build-push.sh [registry]
 #
-# registry defaults to the local dev registry (10.0.10.152:5000); set
-# OPENBOTTLE_REGISTRY_USER/TOKEN or `docker login` first for others, e.g.
-#   ./build-push.sh ghcr.io/fish-not-phish
+# Dockerfiles default to the public ghcr base image; for a private/local
+# registry pass it as the first argument and the derived variants build
+# against that registry's ob-terminal instead:
+#   ./build-push.sh                          # -> ghcr.io/fish-not-phish
+#   ./build-push.sh 10.0.10.152:5000         # -> LAN dev registry
 set -euo pipefail
 
-REGISTRY=${1:-${OPENBOTTLE_IMAGES_REGISTRY:-10.0.10.152:5000}}
+REGISTRY=${1:-${OPENBOTTLE_IMAGES_REGISTRY:-ghcr.io/fish-not-phish}}
 TAG=${OPENBOTTLE_IMAGES_TAG:-24.04}
 HERE=$(cd "$(dirname "$0")" && pwd)
 
@@ -18,7 +20,12 @@ VARIANTS=(terminal claude-code codex opencode python node dotnet)
 for name in "${VARIANTS[@]}"; do
     ref="$REGISTRY/ob-$name:$TAG"
     echo "== building $ref"
-    docker build -t "$ref" "$HERE/$name"
+    args=()
+    # terminal has no base override; everything else points at this registry.
+    if [ "$name" != terminal ]; then
+        args=(--build-arg "BASE_IMAGE=$REGISTRY/ob-terminal:$TAG")
+    fi
+    docker build "${args[@]}" -t "$ref" "$HERE/$name"
     echo "== pushing $ref"
     docker push "$ref"
 done

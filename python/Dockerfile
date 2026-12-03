@@ -2,7 +2,7 @@
 #
 # Ubuntu 24.04 ships CPython 3.12 in the archive; venv is the sanctioned
 # way to install packages (PEP 668 guards the system environment).
-ARG BASE_IMAGE=10.0.10.152:5000/ob-terminal:24.04
+ARG BASE_IMAGE=ghcr.io/fish-not-phish/ob-terminal:24.04
 FROM ${BASE_IMAGE}
 
 ENV DEBIAN_FRONTEND=noninteractive

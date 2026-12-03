@@ -1,5 +1,5 @@
 # OpenBottle .NET variant: terminal base + .NET 8 SDK (LTS).
-ARG BASE_IMAGE=10.0.10.152:5000/ob-terminal:24.04
+ARG BASE_IMAGE=ghcr.io/fish-not-phish/ob-terminal:24.04
 FROM ${BASE_IMAGE}
 
 ENV DEBIAN_FRONTEND=noninteractive

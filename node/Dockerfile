@@ -1,5 +1,5 @@
 # OpenBottle Node.js variant: terminal base + Node 22 LTS via NodeSource.
-ARG BASE_IMAGE=10.0.10.152:5000/ob-terminal:24.04
+ARG BASE_IMAGE=ghcr.io/fish-not-phish/ob-terminal:24.04
 FROM ${BASE_IMAGE}
 
 ENV DEBIAN_FRONTEND=noninteractive
