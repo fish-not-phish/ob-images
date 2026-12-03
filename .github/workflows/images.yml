@@ -44,7 +44,28 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [claude-code, codex, opencode, python, node, dotnet]
+        include:
+          - variant: claude-code
+          - variant: codex
+          - variant: opencode
+          - variant: python
+            version: "3.12"
+            tag: "3.12"
+          - variant: python
+            version: "3.13"
+            tag: "3.13"
+          - variant: node
+            version: "22"
+            tag: "22"
+          - variant: node
+            version: "24"
+            tag: "24"
+          - variant: dotnet
+            version: "8.0"
+            tag: "8.0"
+          - variant: dotnet
+            version: "10.0"
+            tag: "10.0"
     steps:
       - uses: actions/checkout@v4
       - uses: docker/login-action@v3
@@ -56,10 +77,10 @@ jobs:
       - uses: docker/build-push-action@v6
         with:
           context: ${{ matrix.variant }}
-          build-args: BASE_IMAGE=ghcr.io/fish-not-phish/ob-terminal:24.04
-          tags: |
-            ghcr.io/fish-not-phish/ob-${{ matrix.variant }}:24.04
-            ghcr.io/fish-not-phish/ob-${{ matrix.variant }}:${{ github.sha }}
+          build-args: |
+            BASE_IMAGE=ghcr.io/fish-not-phish/ob-terminal:24.04
+            ${{ matrix.version && format('VERSION={0}', matrix.version) || '' }}
+          tags: ghcr.io/fish-not-phish/ob-${{ matrix.variant }}:${{ matrix.tag || '24.04' }}
           push: true
-          cache-from: type=gha,scope=${{ matrix.variant }}
-          cache-to: type=gha,mode=max,scope=${{ matrix.variant }}
+          cache-from: type=gha,scope=${{ matrix.variant }}-${{ matrix.tag }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.variant }}-${{ matrix.tag }}

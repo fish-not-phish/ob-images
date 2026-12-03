@@ -16,9 +16,14 @@ one AI coding CLI; credentials are never baked in — attach providers
 | `ob-claude-code` | + Node 22, Claude Code (`claude`) |
 | `ob-codex` | + Node 22, Codex CLI (`codex`) |
 | `ob-opencode` | + opencode standalone binary |
-| `ob-python` | + CPython 3.12, pip, pre-made venv activated for the sandbox user |
-| `ob-node` | + Node 22 LTS, npm cache in the sandbox home |
-| `ob-dotnet` | + .NET 8 SDK, telemetry off |
+Language images build one image per supported release, tagged by
+version, plus `latest` = the highlighted default:
+
+| image | releases (`tag`) |
+|---|---|
+| `ob-python` | 3.12 (default), 3.13 |
+| `ob-node` | 22 LTS (default), 24 |
+| `ob-dotnet` | 8.0 LTS (default), 10.0 LTS |
 
 GitHub Actions (`.github/workflows/images.yml`) builds every variant on
 push and publishes to `ghcr.io/fish-not-phish/ob-*` with the workflow

@@ -8,26 +8,52 @@
 # against that registry's ob-terminal instead:
 #   ./build-push.sh                          # -> ghcr.io/fish-not-phish
 #   ./build-push.sh 10.0.10.152:5000         # -> LAN dev registry
+#
+# Language runtimes build one image per supported release, tagged by
+# version (ob-python:3.12) plus a `latest` alias for the default.
 set -euo pipefail
 
 REGISTRY=${1:-${OPENBOTTLE_IMAGES_REGISTRY:-ghcr.io/fish-not-phish}}
 TAG=${OPENBOTTLE_IMAGES_TAG:-24.04}
 HERE=$(cd "$(dirname "$0")" && pwd)
 
-# Variants in build order: terminal first, derived images FROM it.
-VARIANTS=(terminal claude-code codex opencode python node dotnet)
+BASE_REF="$REGISTRY/ob-terminal:$TAG"
 
-for name in "${VARIANTS[@]}"; do
-    ref="$REGISTRY/ob-$name:$TAG"
+# variant|default-version|extra versions...
+RELEASES=(
+    "python|3.12|3.13"
+    "node|22|24"
+    "dotnet|8.0|10.0"
+)
+
+build_push() { # name tag extra-build-args...
+    local name=$1 tag=$2
+    shift 2
+    local ref="$REGISTRY/ob-$name:$tag"
     echo "== building $ref"
-    args=()
-    # terminal has no base override; everything else points at this registry.
-    if [ "$name" != terminal ]; then
-        args=(--build-arg "BASE_IMAGE=$REGISTRY/ob-terminal:$TAG")
-    fi
-    docker build "${args[@]}" -t "$ref" "$HERE/$name"
+    docker build "$@" -t "$ref" "$HERE/$name"
     echo "== pushing $ref"
     docker push "$ref"
+}
+
+echo "== building $BASE_REF"
+docker build -t "$BASE_REF" "$HERE/terminal"
+echo "== pushing $BASE_REF"
+docker push "$BASE_REF"
+
+# Agent CLIs ride the terminal's tag; one image each.
+for name in claude-code codex opencode; do
+    build_push "$name" "$TAG" --build-arg "BASE_IMAGE=$BASE_REF"
 done
 
-echo "done: ${VARIANTS[*]}"
+# Language runtimes: every supported release + latest=default.
+for line in "${RELEASES[@]}"; do
+    IFS='|' read -r name default rest <<<"$line"
+    IFS=' ' read -ra versions <<<"$rest"
+    for v in "$default" "${versions[@]}"; do
+        build_push "$name" "$v" --build-arg "BASE_IMAGE=$BASE_REF" --build-arg "VERSION=$v"
+    done
+    build_push "$name" latest --build-arg "BASE_IMAGE=$BASE_REF" --build-arg "VERSION=$default"
+done
+
+echo "done."
