@@ -1,0 +1,16 @@
+# OpenBottle OpenCode variant: terminal base + opencode AI coding agent.
+#
+# opencode reads provider credentials (OpenAI, Anthropic, OpenRouter, ...)
+# from the environment at runtime — attach providers to the sandbox and the
+# matching models light up; no credentials are baked into the image.
+FROM 10.0.10.152:5000/ob-terminal:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+# The official installer ships a self-contained binary into ~/.opencode/bin;
+# symlink it onto the standard PATH.
+RUN curl -fsSL https://opencode.ai/install | bash \
+    && ln -s /root/.opencode/bin/opencode /usr/local/bin/opencode \
+    && opencode --version
+
+ENV SHELL=/usr/bin/zsh
