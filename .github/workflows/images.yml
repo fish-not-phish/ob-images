@@ -32,7 +32,7 @@ jobs:
         with:
           context: terminal
           tags: |
-            ghcr.io/fish-not-phish/ob-terminal:24.04
+            ghcr.io/fish-not-phish/ob-terminal:ubuntu-24.04
             ghcr.io/fish-not-phish/ob-terminal:${{ github.sha }}
           push: true
           cache-from: type=gha
@@ -85,7 +85,7 @@ jobs:
         with:
           context: ${{ matrix.variant }}
           build-args: |
-            BASE_IMAGE=ghcr.io/fish-not-phish/ob-terminal:24.04
+            BASE_IMAGE=ghcr.io/fish-not-phish/ob-terminal:ubuntu-24.04
             ${{ matrix.version && format('VERSION={0}', matrix.version) || '' }}
           tags: ghcr.io/fish-not-phish/ob-${{ matrix.variant }}:${{ matrix.tag || '24.04' }}
           push: true

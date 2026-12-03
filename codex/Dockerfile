@@ -5,7 +5,7 @@
 # Base override lets CI build against the published ghcr image;
 # the default keeps local builds on the LAN registry.
 # Pinned CLI release; bump here (and the workflow matrix tag) together.
-ARG BASE_IMAGE=ghcr.io/fish-not-phish/ob-terminal:24.04
+ARG BASE_IMAGE=ghcr.io/fish-not-phish/ob-terminal:ubuntu-24.04
 ARG CODEX_VERSION=0.173.0
 FROM ${BASE_IMAGE}
 

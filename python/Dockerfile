@@ -2,7 +2,7 @@
 #
 # VERSION selects the interpreter. 3.12 comes from the Ubuntu archive;
 # newer versions come from deadsnakes (same upstream CPython build).
-ARG BASE_IMAGE=ghcr.io/fish-not-phish/ob-terminal:24.04
+ARG BASE_IMAGE=ghcr.io/fish-not-phish/ob-terminal:ubuntu-24.04
 ARG VERSION=3.12
 FROM ${BASE_IMAGE}
 

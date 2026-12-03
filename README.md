@@ -30,7 +30,7 @@ GitHub Actions (`.github/workflows/images.yml`) builds every variant on
 push and publishes to `ghcr.io/fish-not-phish/ob-*` with the workflow
 `GITHUB_TOKEN` — no PATs. Variants take the base via the `BASE_IMAGE`
 build-arg, which defaults to the published
-`ghcr.io/fish-not-phish/ob-terminal:24.04` so every Dockerfile builds
+`ghcr.io/fish-not-phish/ob-terminal:ubuntu-24.04` so every Dockerfile builds
 anywhere with no private registry access.
 
 sudo note: `ubuntu` and `sandbox` share uid 1000 by contract and glibc

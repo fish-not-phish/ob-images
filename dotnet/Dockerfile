@@ -1,7 +1,7 @@
 # OpenBottle .NET variant: terminal base + the SDK from Microsoft's feed.
 #
 # VERSION is an LTS/current major (8, 10, ...).
-ARG BASE_IMAGE=ghcr.io/fish-not-phish/ob-terminal:24.04
+ARG BASE_IMAGE=ghcr.io/fish-not-phish/ob-terminal:ubuntu-24.04
 ARG VERSION=8.0
 FROM ${BASE_IMAGE}
 

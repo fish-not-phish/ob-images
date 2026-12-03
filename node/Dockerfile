@@ -2,7 +2,7 @@
 #
 # VERSION is a major release line (20 LTS, 22 LTS, current). The
 # NodeSource setup script pins the archive to that line.
-ARG BASE_IMAGE=ghcr.io/fish-not-phish/ob-terminal:24.04
+ARG BASE_IMAGE=ghcr.io/fish-not-phish/ob-terminal:ubuntu-24.04
 ARG VERSION=22
 FROM ${BASE_IMAGE}
 

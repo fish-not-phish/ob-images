@@ -15,7 +15,7 @@
 set -euo pipefail
 
 REGISTRY=${1:-${OPENBOTTLE_IMAGES_REGISTRY:-ghcr.io/fish-not-phish}}
-TAG=${OPENBOTTLE_IMAGES_TAG:-24.04}
+TAG=${OPENBOTTLE_IMAGES_TAG:-ubuntu-24.04}
 HERE=$(cd "$(dirname "$0")" && pwd)
 
 BASE_REF="$REGISTRY/ob-terminal:$TAG"
